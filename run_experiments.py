@@ -40,7 +40,7 @@ def parse_args():
     parser.add_argument(
         '--cfg',
         dest='config_file',
-        default='configs/SynLiDAR2SemanticKITTI/CosMix.yaml',
+        default='configs/SynLiDAR2SemanticKITTI/stage_2_SAC_LM.yaml',
         metavar='FILE',
         help='path to config file',
         type=str,
@@ -124,7 +124,7 @@ def main():
     # Update parameters for G now
     model_dict = net.state_dict()
     model_dict.update(pretrained_dict)
-    net.load_state_dict(model_dict)
+    net.load_state_dict(model_dict, strict=False)
     
     if cfg.MEAN_TEACHER.use_mt:
         print("Create ema-net..")  
@@ -135,7 +135,7 @@ def main():
         # Update parameters for G old
         model_dict = ema_net.state_dict()  
         model_dict.update(pretrained_dict)
-        ema_net.load_state_dict(model_dict)
+        ema_net.load_state_dict(model_dict, strict=False)
         print('finish update pretrained parameters')
     else:
         ema_net = None
