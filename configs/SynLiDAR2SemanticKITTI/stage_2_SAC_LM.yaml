@@ -13,13 +13,13 @@ TRAIN:
   SAVE_MORE_ITER: False
   SAVE_ITER: 80000
   LOG_PERIOD: 50
-  PRETRAINPATH: 'saved_model/syn2sk/3K_MnPsV3R_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_zh/03-31-00_36/cp4W.tar'
+  PRETRAINPATH: 'saved_model/syn2sk/1K_RevNormFt_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_zh/04-03-08_19/cp4W.tar'
   
   RESUMEPATH: None
   
-  EXP_NAME: "1K_MnPsV3RWmd_Sac1e1_SACLM_CE_100Mt9e2_M34_Ps9_Adam25e4_yf" # 
+  EXP_NAME: "3K_RevNormFtWmd4W_Sac1e1_SACLM_CE_100Mt9e2_M34_Ps9_Adam25e4_zh" # 
   STAGE: "SACLM_Trainer"
-  GPU_ID: 0
+  GPU_ID: 3
   DEBUG: False # False | True 
   
 SOURCE_LOSS:
