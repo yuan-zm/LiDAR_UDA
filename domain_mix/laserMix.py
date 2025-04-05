@@ -91,8 +91,8 @@ class LaserMix:
             num_areas = np.random.choice(self.num_areas, size=1)[0]
             angle_list = np.linspace(self.pitch_angle_up, self.pitch_angle_down, num_areas + 1)
             
-            src_mask = torch.ones(src_pt.shape[0]) # source mask =1
-            tgt_mask = torch.zeros(tgt_pt.shape[0]) # target mask =0
+            src_mask = torch.ones(src_pt.shape[0]).cuda() # source mask =1
+            tgt_mask = torch.zeros(tgt_pt.shape[0]).cuda() # target mask =0
             
             pt_mix_1, pt_mix_2 = [], []
             lb_mix_1, lb_mix_2 = [], []

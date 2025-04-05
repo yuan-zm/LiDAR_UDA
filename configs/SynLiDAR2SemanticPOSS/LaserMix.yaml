@@ -1,7 +1,7 @@
 
 TRAIN:
   TYPE: "train_parameters"
-  PROJECT_NAME: 'syn2sp_DGTST_XYZ_CAL_M34_LsG'
+  PROJECT_NAME: 'ICCV25_syn2sp_M34_MIC'
   
   # for transfer learning
   MAX_ITERS: 100000
@@ -14,12 +14,14 @@ TRAIN:
   SAVE_ITER: 80000
   LOG_PERIOD: 50
   PRETRAINPATH: 'preTraModel/Syn2Sp/SynLiDAR2SP_M34_XYZ/2022-10-27-08_58/checkpoint_epoch_10.tar'
+  # PRETRAINPATH: 'saved_model/syn2sp/0P_RevNormProjFt_Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_zh/04-05-07_30/cp4W.tar'
+
   RESUMEPATH: None
   
-  EXP_NAME: "1P_200Mt9e2_LM_10Ch_CE_M34_Adam25e4" # 
+  EXP_NAME: "1P_DGT_200Mt9e2_LM_10Ch_CE_M34_Adam25e4_ny" # 
   STAGE: "LaserMix_Trainer"
   GPU_ID: 1
-  DEBUG: True # False | True 
+  DEBUG: False # False | True 
 
 SOURCE_LOSS:
   lambda_lov: 0. 
@@ -76,8 +78,8 @@ DATASET_SOURCE:
 
   DATASET_DIR: '~/dataset/SynLiDAR/sub_dataset'
 
-  use_aug_for_laserMix: False
-  USE_DGT: False  
+  use_aug_for_laserMix: True
+  USE_DGT: True  
   DGT:
     total_beams: 64
     beam_label_path: 'change_data/SynLiDAR_beam_label'
