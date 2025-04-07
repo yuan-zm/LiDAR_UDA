@@ -1,7 +1,7 @@
 
 TRAIN:
   TYPE: "train_parameters"
-  PROJECT_NAME: 'Syn2Sp_M34_SelfTraining'
+  PROJECT_NAME: 'ICCV25_syn2sp_M34_MIC'
   
   # for transfer learning
   MAX_ITERS: 100000
@@ -13,10 +13,12 @@ TRAIN:
   SAVE_MORE_ITER: False
   SAVE_ITER: 80000
   LOG_PERIOD: 50
-  PRETRAINPATH: 'preTraModel/Syn2Sp/SynLiDAR2SP_M34_XYZ/2022-10-27-08_58/checkpoint_epoch_10.tar'
+  # PRETRAINPATH: 'preTraModel/Syn2Sp/SynLiDAR2SP_M34_XYZ/2022-10-27-08_58/checkpoint_epoch_10.tar'
+  PRETRAINPATH: 'saved_model/syn2sp/0P_RevNormProjFt_Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_zh/04-05-07_30/cp4W.tar'
+
   RESUMEPATH: None
   
-  EXP_NAME: "2P_SoftDice_noSchelur_1Mt9e2_CosMix_10Ch_CE_M34_SGD1e3_ym" # 
+  EXP_NAME: "2P_RevNormProjFtWmd4W_SoftDice_noSchelur_1Mt9e2_CosMix_10Ch_CE_M34_SGD1e3_zh" # 
   STAGE: "CoSMix_Trainer"
   GPU_ID: 2
   DEBUG: False # False | True 

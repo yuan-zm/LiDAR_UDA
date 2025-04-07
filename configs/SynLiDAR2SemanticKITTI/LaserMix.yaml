@@ -1,7 +1,7 @@
 
 TRAIN:
   TYPE: "train_parameters"
-  PROJECT_NAME: 'Syn2Sk_M34_SelfTraining'
+  PROJECT_NAME: 'ICCV25_Syn2Sk_M34_MIC'
   
   # for transfer learning
   MAX_ITERS: 100000
@@ -13,13 +13,15 @@ TRAIN:
   SAVE_MORE_ITER: False
   SAVE_ITER: 80000
   LOG_PERIOD: 50
-  PRETRAINPATH: 'preTraModel/Syn2SK/SynLiDAR2SK_M34_XYZ/2022-10-25-13_42/checkpoint_epoch_10.tar'
+  # PRETRAINPATH: 'preTraModel/Syn2SK/SynLiDAR2SK_M34_XYZ/2022-10-25-13_42/checkpoint_epoch_10.tar'
+  PRETRAINPATH: 'saved_model/syn2sk/1K_RevNormProjFt_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ym/04-03-18_06/cp4W.tar'
+
   RESUMEPATH: None
   
-  EXP_NAME: "1K_200Mt9e2_LM_10Ch_CE_M34_Adam25e4" # 
+  EXP_NAME: "1K_RevNormProjFtWmd4W_200Mt9e2_LM_10Ch_CE_M34_Adam25e4_ny" # 
   STAGE: "LaserMix_Trainer"
   GPU_ID: 1
-  DEBUG: True # False| True 
+  DEBUG: False # False| True 
   
 SOURCE_LOSS:
   lambda_lov: 0. 
