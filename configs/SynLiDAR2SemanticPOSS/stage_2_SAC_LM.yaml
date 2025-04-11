@@ -17,9 +17,9 @@ TRAIN:
   PRETRAINPATH: 'saved_model/syn2sp/0P_RevNormProjFt_Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_zh/04-05-07_30/cp4W.tar'
   RESUMEPATH: None
   
-  EXP_NAME: "2P_RevNormProjFtWmd4W_Sac1e1_DgtXYShift1e1_CE_100Mt9e2_M34_Ps9_Adam25e4_Lm_zh" # 
+  EXP_NAME: "3P_RevNormProjFtWmd4W_Sac1e1_DgtXYShift1e1_CE_200Mt9e2_M34_Ps9_Adam25e4_Lm_zh" # 
   STAGE: "SACLM_Trainer"
-  GPU_ID: 2
+  GPU_ID: 3
   DEBUG: False # False | True 
 
 SOURCE_LOSS:
@@ -36,7 +36,7 @@ MEAN_TEACHER:
   TYPE: 'meanTeacher'
   use_mt: True # Mt9e3
   alpha_ema: 0.99
-  update_every: 100
+  update_every: 200
 
   round_period: 20000
 

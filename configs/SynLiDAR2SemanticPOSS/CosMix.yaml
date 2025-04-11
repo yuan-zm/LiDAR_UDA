@@ -18,9 +18,9 @@ TRAIN:
 
   RESUMEPATH: None
   
-  EXP_NAME: "2P_RevNormProjFtWmd4W_SoftDice_noSchelur_1Mt9e2_CosMix_10Ch_CE_M34_SGD1e3_zh" # 
+  EXP_NAME: "3P_RevNormProjFtWmd4W_SoftDice_noSchelur_200Mt9e2_CosMix_10Ch_CE_M34_SGD1e3_zh" # 
   STAGE: "CoSMix_Trainer"
-  GPU_ID: 2
+  GPU_ID: 3
   DEBUG: False # False | True 
   
   use_softdice: True  # _softdice
@@ -36,7 +36,7 @@ MEAN_TEACHER:
   TYPE: 'meanTeacher'
   use_mt: True # Mt9e3 == 0.999
   alpha_ema: 0.99
-  update_every: 1 # 0000000
+  update_every: 200 # 0000000
 
 HYPERPARAMETER:
   VOXEL_SIZE: 0.05

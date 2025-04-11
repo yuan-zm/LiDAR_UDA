@@ -22,7 +22,7 @@ from easydict import EasyDict
 '''
 We can directly use this script to evaluate the performance of the model on the test set.
 '''
-os.environ["CUDA_VISIBLE_DEVICES"] = "1"
+os.environ["CUDA_VISIBLE_DEVICES"] = "2"
 
 def my_worker_init_fn(worker_id):
     np.random.seed(np.random.get_state()[1][0] + worker_id)
@@ -117,6 +117,7 @@ class Tester:
             print('this is: %s ' % FLAGS.checkpoint_path)
             checkpoint = torch.load(CHECKPOINT_PATH)
             self.net.load_state_dict(checkpoint['model_state_dict'], strict=False)
+            print("This is iteration: %s" % checkpoint['cur_iter'])
 
         # Multiple GPU Testing
         if torch.cuda.device_count() > 1:
