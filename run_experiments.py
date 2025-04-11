@@ -40,7 +40,7 @@ def parse_args():
     parser.add_argument(
         '--cfg',
         dest='config_file',
-        default='configs/SynLiDAR2SemanticKITTI/stage_2_SAC_LM.yaml',
+        default='configs/SynLiDAR2SemanticPOSS/stage_2_SAC_LM.yaml',
         metavar='FILE',
         help='path to config file',
         type=str,
