@@ -20,9 +20,9 @@ TRAIN:
 
   RESUMEPATH: None
   # FullShift: dgt always shift 0.1
-  EXP_NAME: "0P_SqMlpB8bWmd_FullShift_Sac1e1_DgtXYShift1e1_CE_100Mt9e2_M34_Ps9_Adam25e4_Lm_zh" # 
+  EXP_NAME: "2P_SqMlpB8bWmd_Sac1e1_DgtXYShift1e1_CE_100Mt9e2_M34_Ps9_Adam25e4_Lm_zh" # 
   STAGE: "SACLM_Trainer"
-  GPU_ID: 0
+  GPU_ID: 2
   DEBUG: False # False | True 
 
 SOURCE_LOSS:
@@ -85,7 +85,7 @@ DATASET_SOURCE:
     beam_label_path: 'change_data/SynLiDAR_beam_label'
 
     aug_data_prob: 0.
-    aug_shift_prob: -1.
+    aug_shift_prob: 0.5
     aug_shift_range: 0.1
 
     DENSITY: [23354.03850806, 10496.81043347,  3684.93543347,  1767.5733871,
