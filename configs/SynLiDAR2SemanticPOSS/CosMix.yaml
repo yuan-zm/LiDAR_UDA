@@ -14,13 +14,14 @@ TRAIN:
   SAVE_ITER: 80000
   LOG_PERIOD: 50
   # PRETRAINPATH: 'preTraModel/Syn2Sp/SynLiDAR2SP_M34_XYZ/2022-10-27-08_58/checkpoint_epoch_10.tar'
-  PRETRAINPATH: 'saved_model/syn2sp/0P_RevNormProjFt_Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_zh/04-05-07_30/cp4W.tar'
+  # PRETRAINPATH: 'saved_model/syn2sp/0P_RevNormProjFt_Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_zh/04-05-07_30/cp4W.tar'
+  PRETRAINPATH: 'saved_model/syn2sp/2P_SqMlpB8b_Rp_RevNorm_1Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_ym/04-18-23_22/checkpoint_val_target_Sp.tar'
 
   RESUMEPATH: None
   
-  EXP_NAME: "3P_RevNormProjFtWmd4W_SoftDice_noSchelur_200Mt9e2_CosMix_10Ch_CE_M34_SGD1e3_zh" # 
+  EXP_NAME: "2P_SqMlpB8bWmd_SoftDice_noSchelur_200Mt9e2_CosMix_10Ch_CE_M34_SGD1e3_zh" # 
   STAGE: "CoSMix_Trainer"
-  GPU_ID: 3
+  GPU_ID: 2
   DEBUG: False # False | True 
   
   use_softdice: True  # _softdice
