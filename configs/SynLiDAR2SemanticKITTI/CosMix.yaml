@@ -13,14 +13,15 @@ TRAIN:
   SAVE_MORE_ITER: False
   SAVE_ITER: 80000
   LOG_PERIOD: 50
-  PRETRAINPATH: 'preTraModel/Syn2SK/SynLiDAR2SK_M34_XYZ/2022-10-25-13_42/checkpoint_epoch_10.tar'
+  # PRETRAINPATH: 'preTraModel/Syn2SK/SynLiDAR2SK_M34_XYZ/2022-10-25-13_42/checkpoint_epoch_10.tar'
   # PRETRAINPATH: 'saved_model/syn2sk/1K_RevNormProjFt_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ym/04-03-18_06/cp4W.tar'
+  PRETRAINPATH: 'saved_model/syn2sk/3K_SqMlpB8b_Rp_RevNorm_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_zh/04-18-00_34/checkpoint_val_target_Sp.tar'
 
   RESUMEPATH: None
   
-  EXP_NAME: "1K_SoftDice_noSchelur_300Mt9e2_CosMix_10Ch_CE_M34_SGD1e3_ym" # 
+  EXP_NAME: "3K_SqMlpB8bWmd_SoftDice_noSchelur_200Mt9e2_CosMix_10Ch_CE_M34_SGD1e3_zh" # 
   STAGE: "CoSMix_Trainer"
-  GPU_ID: 1
+  GPU_ID: 3
   DEBUG: False # False | True 
   
   use_softdice: True  # _softdice
@@ -36,7 +37,7 @@ MEAN_TEACHER:
   TYPE: 'meanTeacher'
   use_mt: True # Mt9e3
   alpha_ema: 0.99
-  update_every: 300 # 0000000
+  update_every: 200 # 0000000
 
 HYPERPARAMETER:
   VOXEL_SIZE: 0.05
