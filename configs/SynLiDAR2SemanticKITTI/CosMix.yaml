@@ -36,7 +36,7 @@ TARGET_LOSS:
 MEAN_TEACHER:
   TYPE: 'meanTeacher'
   use_mt: True # Mt9e3
-  alpha_ema: 0.99
+  alpha_ema: -10. # 99
   update_every: -400 # 0000000
 
 HYPERPARAMETER:
