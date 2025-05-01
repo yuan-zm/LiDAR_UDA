@@ -16,6 +16,15 @@ python infer_and_eval.py \
         --domain target \
         --cfg configs/SynLiDAR2SemanticPOSS/CosMix.yaml
 # syn2sk
+
+python infer_and_eval.py \
+        --checkpoint_path saved_model/syn2sk/0K_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_u8/12-17-10_55/checkpoint_val_target_Sp.tar \
+        --result_dir res_pred/syn2sk/0K_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_u8 \
+        --batch_size 8 \
+        --num_classes 20 \
+        --domain target \
+        --cfg configs/SynLiDAR2SemanticKITTI/stage_2_SAC_LM.yaml
+
 python infer.py \
         --checkpoint_path preTraModel/Syn2SK/SynLiDAR2SK_M34_XYZ/2022-10-25-13_42/checkpoint_epoch_10.tar \
         --result_dir res_pred/syn2sk/SynLiDAR2SK_M34_XYZ_Epoch10 \
