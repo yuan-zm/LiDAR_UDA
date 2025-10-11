@@ -17,12 +17,13 @@ TRAIN:
   # PRETRAINPATH: 'saved_model/syn2sk/1K_RevNormProjFt_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ym/04-03-18_06/cp4W.tar'
   # PRETRAINPATH: 'saved_model/syn2sk/1K_SqMlpB8b_Rp_RevNormProjFt_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ym/04-17-20_38/checkpoint_val_target_Sp.tar'
   # PRETRAINPATH: 'saved_model/syn2sk/3K_SqMlpB8b_Rp_RevNorm_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_zh/04-18-00_34/checkpoint_val_target_Sp.tar'
-  PRETRAINPATH: 'saved_model/syn2sk/0K_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_u8/12-17-10_55/checkpoint_val_target_Sp.tar'
+  # PRETRAINPATH: 'saved_model/syn2sk/0K_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_u8/12-17-10_55/checkpoint_val_target_Sp.tar'
+  PRETRAINPATH: 'saved_model/syn2sk/0K_TErtReg1e2_Sr_KL5e2Wf_SqMlpB8b_Rp_RevNorm_Mt9e3_DGT_KlST5e2_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ny4t/09-19-22_25/checkpoint_val_target_Sp.tar'
   RESUMEPATH: None
-  
-  EXP_NAME: "1K_NoSqMlpB8bWmd_200Mt9e2_LM_10Ch_CE_M34_Adam25e4_ym" # 
+  # WmdTErtReg1e2: 使用的是 0K_TErtReg1e2_Sr_KL5e2Wf_SqMlpB8b_Rp_RevNorm_Mt9e3_DGT_KlST5e2_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ny4t
+  EXP_NAME: "0K_NoSqMlpB8bWmdTErtReg1e2_200Mt9e2_LM_10Ch_CE_M34_Adam25e4_ny4t" # 
   STAGE: "LaserMix_Trainer"
-  GPU_ID: 1
+  GPU_ID: 0
   DEBUG: False # False| True 
   
 SOURCE_LOSS:
