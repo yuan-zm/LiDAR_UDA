@@ -28,12 +28,12 @@ class CoSMix:
         
         self.sampling_weights = np.array(cfg.DATASET_SOURCE.CoSMix_sampling_weights)
 
-        if cfg.DATASET_SOURCE.get("use_dgt_for_laserMix", False):
+        if cfg.DATASET_SOURCE.get("use_aug_for_laserMix", False):
             self.src_pc_prefix = 'aug_'
         else:
             self.src_pc_prefix = ''
 
-        if cfg.DATASET_TARGET.get("use_dgt_for_laserMix", False):
+        if cfg.DATASET_TARGET.get("use_aug_for_laserMix", False):
             self.tgt_pc_prefix = 'aug_'
         else:
             self.tgt_pc_prefix = ''
