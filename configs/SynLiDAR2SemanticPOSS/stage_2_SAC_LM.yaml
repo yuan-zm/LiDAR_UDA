@@ -18,12 +18,16 @@ TRAIN:
   # PRETRAINPATH: 'saved_model/syn2sp/0P_Save4W_Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_yf/03-31-14_48/cp4W.tar'
   # PRETRAINPATH: 'saved_model/syn2sp/2P_SqMlpB8b_Rp_RevNorm_1Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_ym/04-18-23_22/checkpoint_val_target_Sp.tar'
 
-  # entropy 模型 + no Dc-adapter
-  PRETRAINPATH: 'preTraModel/Syn2Sp/1P_NoRw_Reg1e2_Sr_KL5e2Wf_Er_SqMlpB8b_Rp_RevNorm_1Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_ny4t/10-11-21_24/checkpoint_val_target_Sp.tar'
+  # entropy 模型 + no Dc-adapter NoDcAdapter_
+  # PRETRAINPATH: 'preTraModel/Syn2Sp/1P_NoRw_Reg1e2_Sr_KL5e2Wf_Er_SqMlpB8b_Rp_RevNorm_1Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_ny4t/10-11-21_24/checkpoint_val_target_Sp.tar'
+  
+  # norm view entropy 模型
+  PRETRAINPATH: 'preTraModel/Syn2Sp/1P_NoRw_NormReg1e2_Sr_KL5e2Wf_Er_SqMlpB8b_Rp_RevNorm_1Mt9e3_DGTV2_DhNew_KLST5e2Wf_lovNorm0_STOriD3_SpCh_CE_M34_Adam25e4_ny4t/10-13-10_57/checkpoint_val_target_Sp.tar'
+  
   RESUMEPATH: None
 
   # FullShift: dgt always shift 0.1
-  EXP_NAME: "2P_FullShift_NoDcAdapter_NoSqMlpB8bWmdReg1e2_Sac1e1_DgtXYShift1e1_CE_200Mt9e2_M34_Ps9_Adam25e4_Lm_ny4t" # 
+  EXP_NAME: "2P_FullShift_NormReg1e2_SqMlpB8bWmd_Sac1e1_DgtXYShift1e1_CE_200Mt9e2_M34_Ps9_Adam25e4_Lm_ny4t" # 
   STAGE: "SACLM_Trainer"
   GPU_ID: 2
   DEBUG: False # False | True 
