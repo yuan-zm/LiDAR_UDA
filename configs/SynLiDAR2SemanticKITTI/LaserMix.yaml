@@ -26,11 +26,14 @@ TRAIN:
   # PRETRAINPATH: 'preTraModel/Syn2SK/2K_noRw_KL5e2_SqMlpB8b_Rp_RevNorm_Mt9e3_DGT_SpCh_Dh_STOriD3_CE_M34_Adam25e4_ym/10-08-13_48/checkpoint_val_target_Sp.tar'
   
   # entropy 模型 + no Dc-adapter
-  PRETRAINPATH: 'preTraModel/Syn2SK/0K_TErtReg1e2_Sr_KL5e2_Rp_RevNorm_Mt9e3_DGT_SpCh_Dh_STOriD3_CE_M34_Adam25e4_ym/10-08-11_24/checkpoint_val_target_Sp.tar'
+  # PRETRAINPATH: 'preTraModel/Syn2SK/0K_TErtReg1e2_Sr_KL5e2_Rp_RevNorm_Mt9e3_DGT_SpCh_Dh_STOriD3_CE_M34_Adam25e4_ym/10-08-11_24/checkpoint_val_target_Sp.tar'
+
+  # norm view + entropy 模型 
+  PRETRAINPATH: 'preTraModel/Syn2SK/0K_NoRw_NormReg1e2_KL5e2_SqMlpB8b_Rp_RevNorm_1Mt9e3_DGT_SpCh_Dh_STOriD3_CE_M34_Adam25e4_ym/10-13-15_43/checkpoint_val_target_Sp.tar'
 
   RESUMEPATH: None
   # WmdTErtReg1e2: 使用的是 0K_TErtReg1e2_Sr_KL5e2Wf_SqMlpB8b_Rp_RevNorm_Mt9e3_DGT_KlST5e2_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ny4t
-  EXP_NAME: "0K_NoDcAdapter_NoSqMlpB8bWmdReg1e2_200Mt9e2_LM_10Ch_CE_M34_Adam25e4_yf" # 
+  EXP_NAME: "0K_NormReg1e2_SqMlpB8bWmd_200Mt9e2_LM_10Ch_CE_M34_Adam25e4_ny4t" # 
   STAGE: "LaserMix_Trainer"
   GPU_ID: 0
   DEBUG: False # False| True 
