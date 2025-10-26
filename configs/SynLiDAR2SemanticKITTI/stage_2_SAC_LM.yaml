@@ -38,9 +38,9 @@ TRAIN:
   RESUMEPATH: None
   # EXP_NAME: "1K_NoSqMlpB8bWmd_Sac1e1_SACLM_CE_100Mt9e2_M34_Ps9_Adam25e4_ym" # 
 
-  EXP_NAME: "2K_NoDcAdapter_NoNormReg1e2_Wmd_Sac1e1_SACLM_CE_100Mt9e2_M34_Ps9_Adam25e4_ny4t" # 
+  EXP_NAME: "3K_NoDcAdapter_NoNormReg1e2_Wmd_Sac1e1_SACLM_CE_200Mt9e2_M34_Ps9_Adam25e4_ny4t" # 
   STAGE: "SACLM_Trainer"
-  GPU_ID: 2
+  GPU_ID: 3
   DEBUG: False # False | True 
   
 SOURCE_LOSS:
@@ -57,7 +57,7 @@ MEAN_TEACHER:
   TYPE: 'meanTeacher'
   use_mt: True # 100Mt9e2
   alpha_ema: 0.99
-  update_every: 100
+  update_every: 200
 
   round_period: 20000
 
