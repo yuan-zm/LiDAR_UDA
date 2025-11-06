@@ -13,6 +13,7 @@ from network.lr_adjust import adjust_learning_rate
 from utils import common as com
 
 from domain_mix.laserMix import LaserMix
+from domain_mix.pse_filter import DynamicThresholding
 
 from trainer_base import Base_Trainer
 
@@ -43,14 +44,57 @@ class Trainer(Base_Trainer):
             self.create_ema_model(self.ema_G, self.net_G)
         
         self.laserMix = LaserMix(self.cfg)
-        
         print("Init LaserMix Trainer Done.")
-        
+
+        # self.pseudo_filter = DynamicThresholding(num_classes=self.cfg.MODEL_G.NUM_CLASSES, 
+        #                                          ema_factor=0.1, 
+        #                                          initial_conf_mean=0.5,
+        #                                          initial_conf_var=0.05, 
+        #                                          global_initial_conf_mean=0.85, 
+        #                                          global_initial_conf_var=0.025)
+
     def train(self):
         for epoch in range(self.cfg.TRAIN.MAX_EPOCHS):
             print("This is epoch: {}".format(epoch))
 
             self.train_one_epoch()
+    
+    def get_Dyth_pseudo_label(self):
+        # 1. use teacher model to generate pseudo label
+        with torch.no_grad():  # old-model generate pseudo-label
+            tgt_G_in = ME.SparseTensor(self.tgt_BData['feats_mink'], self.tgt_BData['coords_mink'])
+            tgt_emaG_outDict = self.ema_G(tgt_G_in)
+
+        # 2. filter pseudo label with confidence 
+        target_confidence_th = self.cfg.PSEUDO_LABEL.threshold # self.target_confidence_th
+        target_pseudo = tgt_emaG_outDict['sp_out'].F
+        target_pseudo = F.softmax(target_pseudo, dim=-1)
+        target_conf, target_pseudo = target_pseudo.max(dim=-1)
+
+
+        target_coords = self.tgt_BData['coords_mink'][:, 1:].float() * self.cfg.DATASET_TARGET.VOXEL_SIZE
+        # target_coords = batch['target_coordinates'][:, 1:4].cpu().numpy()
+        # distances = np.linalg.norm(target_coords, axis=1)
+        distances = torch.linalg.norm(target_coords, dim=1)
+        distances_max = distances.max()
+        distances_min = distances.min()
+        normalized_distances = (distances - distances_min) / (distances_max - distances_min)
+        sigma = 1.0
+        weights = (1 / (sigma * np.sqrt(2 * np.pi))) * torch.exp(-0.5 * (normalized_distances / sigma) ** 2)
+        weights_max = weights.max()
+        weights_min = weights.min()
+        if weights_max != 0:
+            weights = (weights - weights_min) / (weights_max - weights_min)
+        distance_weights = torch.tensor(weights, dtype=torch.float32)
+
+        target_conf = target_conf * distance_weights
+
+        filtered_target_pseudo = torch.zeros_like(target_pseudo)
+        valid_idx = target_conf > target_confidence_th
+        filtered_target_pseudo[valid_idx] = target_pseudo[valid_idx]
+        target_pseudo = filtered_target_pseudo.long()
+        
+        return target_pseudo
     
     def train_one_epoch(self):
         for tgt_BData in self.tgt_train_loader:          
@@ -66,7 +110,7 @@ class Trainer(Base_Trainer):
             self.tgt_BData = self.send_data2GPU(tgt_BData)
 
             """ tea-model forward the raw target scans """
-            self.tgt_BData['pseudo_label'] = self.get_pseudo_label()
+            self.tgt_BData['pseudo_label'] = self.get_Dyth_pseudo_label()
             
             # laserMix scans
             self.masked_batch = self.laserMix.mix(self.src_BData, self.tgt_BData)

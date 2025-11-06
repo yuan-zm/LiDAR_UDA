@@ -1,7 +1,7 @@
 
 TRAIN:
   TYPE: "train_parameters"
-  PROJECT_NAME: 'ICCV25_Syn2Sk_M34_MIC'
+  PROJECT_NAME: 'Syn2Sk_M34_SelfTraining'
   
   # for transfer learning
   MAX_ITERS: 100000
@@ -13,32 +13,18 @@ TRAIN:
   SAVE_MORE_ITER: False
   SAVE_ITER: 80000
   LOG_PERIOD: 50
-  # PRETRAINPATH: 'preTraModel/Syn2SK/SynLiDAR2SK_M34_XYZ/2022-10-25-13_42/checkpoint_epoch_10.tar'
-  # PRETRAINPATH: 'saved_model/syn2sk/1K_RevNormProjFt_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ym/04-03-18_06/cp4W.tar'
-  # PRETRAINPATH: 'saved_model/syn2sk/1K_SqMlpB8b_Rp_RevNormProjFt_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ym/04-17-20_38/checkpoint_val_target_Sp.tar'
-  # PRETRAINPATH: 'saved_model/syn2sk/3K_SqMlpB8b_Rp_RevNorm_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_zh/04-18-00_34/checkpoint_val_target_Sp.tar'
-  # PRETRAINPATH: 'saved_model/syn2sk/0K_Mt9e3_DGT_KlST5e2Wf_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_u8/12-17-10_55/checkpoint_val_target_Sp.tar'
-  
-  # reweight + mask + entropy 模型
-  # PRETRAINPATH: 'saved_model/syn2sk/0K_TErtReg1e2_Sr_KL5e2Wf_SqMlpB8b_Rp_RevNorm_Mt9e3_DGT_KlST5e2_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ny4t/09-19-22_25/checkpoint_val_target_Sp.tar'
-  
-  # entropy 模型
-  # PRETRAINPATH: 'preTraModel/Syn2SK/2K_noRw_KL5e2_SqMlpB8b_Rp_RevNorm_Mt9e3_DGT_SpCh_Dh_STOriD3_CE_M34_Adam25e4_ym/10-08-13_48/checkpoint_val_target_Sp.tar'
-  
-  # entropy 模型 + no Dc-adapter
-  # PRETRAINPATH: 'preTraModel/Syn2SK/0K_TErtReg1e2_Sr_KL5e2_Rp_RevNorm_Mt9e3_DGT_SpCh_Dh_STOriD3_CE_M34_Adam25e4_ym/10-08-11_24/checkpoint_val_target_Sp.tar'
-
-  # norm view + entropy 1e2 模型 
+  PRETRAINPATH: 'preTraModel/Syn2SK/SynLiDAR2SK_M34_XYZ/2022-10-25-13_42/checkpoint_epoch_10.tar'
+ 
+  # norm view + entropy 1e2 模型 NormReg1e2_SqMlpB8bWmd
   # PRETRAINPATH: 'preTraModel/Syn2SK/0K_NoRw_NormReg1e2_KL5e2_SqMlpB8b_Rp_RevNorm_1Mt9e3_DGT_SpCh_Dh_STOriD3_CE_M34_Adam25e4_ym/10-13-15_43/checkpoint_val_target_Sp.tar'
-
-  # norm view + entropy 5e2 模型 
-  PRETRAINPATH: 'preTraModel/Syn2SK/1K_NoRw_NormReg5e2_KL5e2_SqMlpB8b_Rp_RevNorm_1Mt9e3_DGT_SpCh_Dh_STOriD3_CE_M34_Adam25e4_ym/10-19-08_23/checkpoint_val_target_Sp.tar'
-
   RESUMEPATH: None
   # WmdTErtReg1e2: 使用的是 0K_TErtReg1e2_Sr_KL5e2Wf_SqMlpB8b_Rp_RevNorm_Mt9e3_DGT_KlST5e2_SpCh_Dh_lovNorm0_STOriD3_CE_M34_Adam25e4_ny4t
-  EXP_NAME: "1K_NormReg5e2_SqMlpB8bWmd_200Mt9e2_LM_10Ch_CE_M34_Adam25e4_ny4t" # 
+  
+  # DyW: dynic weighting probability
+  # DyTh:  DPGLA: Bridging the Gap between Synthetic and Real Data for  Unsupervised Domain Adaptation in 3D LiDAR Semantic Segmentation
+  EXP_NAME: "0K_DyW_200Mt9e2_LM_10Ch_CE_M34_Adam25e4_ny4t" # 
   STAGE: "LaserMix_Trainer"
-  GPU_ID: 1
+  GPU_ID: 0
   DEBUG: False # False| True 
   
 SOURCE_LOSS:
